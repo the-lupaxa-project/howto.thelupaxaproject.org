@@ -5,9 +5,6 @@ on:
     branches:
       - "**"
     paths: &codeql-paths
-      # GitHub Actions
-      - ".github/workflows/**"
-      - ".github/actions/**"
       # Python
       - "**/*.py"
       - "**/pyproject.toml"
@@ -39,7 +36,7 @@ jobs:
     name: Code Analysis
     uses: the-lupaxa-project/workflows/.github/workflows/reusable-code-analysis.yml@master
     with:
-      languages: "actions,python"
+      languages: "python"
     secrets:
       SLACK_CODEQL_WEBHOOK_URL: ${{ secrets.SLACK_CODEQL_WEBHOOK_URL }}
 
